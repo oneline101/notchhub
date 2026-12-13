@@ -15,7 +15,7 @@ Private by design: no accounts, no analytics, works fully offline.
 &nbsp;
 ![Apple Silicon & Intel](https://img.shields.io/badge/Apple%20Silicon%20%26%20Intel-universal-444?style=for-the-badge)
 
-**English** · [Oʻzbekcha](#oʻzbekcha) · [Русский](#русский)
+**English** · [Русский](#русский)
 
 <img src="docs/notch.png" width="760" alt="NotchHub open under the notch">
 
@@ -53,13 +53,32 @@ move away and it gets out of the way.
 
 ## Install
 
+### Option A — one line in Terminal (recommended, no warnings)
+
+Open **Terminal** (⌘ Space → “Terminal”) and paste:
+
+```bash
+curl -fsSL https://github.com/oneline101/notchhub/releases/latest/download/install.sh | bash
+```
+
+It downloads the latest version, **verifies the SHA-256 checksum and the NotchHub developer signature**,
+installs it into Applications and starts it. No `sudo`, nothing else on your Mac is touched.
+Run the same line again any time to update. Prefer to read it first?
+[`install.sh`](https://github.com/oneline101/notchhub/releases/latest/download/install.sh) is short and commented.
+
+### Option B — disk image
+
 1. **[Download the latest `.dmg`](https://github.com/oneline101/notchhub/releases/latest)** and open it.
 2. Drag **NotchHub** into **Applications**, then open it.
-3. macOS will say it *cannot verify the developer* (NotchHub is free and not distributed through the App Store).
-   Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. Only once.
-4. Hover the notch. Settings are behind the ⚙︎ in the top-right corner.
+3. macOS may show **“Apple could not verify ‘NotchHub’ is free of malware…”**.
+   This appears for *every* free app that isn't run through Apple's paid notarization service — it is not a detection.
+   Click **Done** (not *Move to Trash*), then open **System Settings → Privacy & Security**, scroll down,
+   click **Open Anyway** and confirm with your password. Only once — updates install without it.
+
+Then hover the notch. Settings are behind the ⚙︎ in the top-right corner.
 
 No notch? It works on any Mac — the hot zone sits at the top center of the screen.
+Works on Apple Silicon and Intel, macOS 14.2 Sonoma or newer.
 
 ## Privacy
 
@@ -79,7 +98,11 @@ and a once-a-day update check on GitHub (no data or identifiers are sent; choose
 
 ⚙︎ → **Uninstall NotchHub…**, or double-click **Uninstall NotchHub** in the disk image.
 The login item, Claude Code status line, settings and the app itself are removed — your
-original Claude Code status line (if you had one) is restored.
+original Claude Code status line (if you had one) is restored. From Terminal:
+
+```bash
+curl -fsSL https://github.com/oneline101/notchhub/releases/latest/download/install.sh | bash -s -- --uninstall
+```
 
 ## Requirements
 
@@ -92,32 +115,25 @@ Please don't paste personal data, tokens or logs with secrets into issues.
 
 ---
 
-## Oʻzbekcha
-
-**NotchHub** — MacBook notch'ini kichik boshqaruv markaziga aylantiradi: Claude / Codex / Gemini limitlari,
-musiqa, tezkor tugmalar (uxlamasin, taymer, fokus, bufer, javon, eslatma, terminal…), namoz vaqtlari.
-Hisob, analitika va kuzatuv yo'q — internetsiz to'liq ishlaydi.
-
-**O'rnatish:** [eng so'nggi `.dmg`ni yuklab oling](https://github.com/oneline101/notchhub/releases/latest) →
-NotchHub'ni **Applications**ga sudrang → oching. macOS "dasturchini tekshirib bo'lmadi" desa:
-**System Settings → Privacy & Security → Open Anyway** (bir marta).
-
-**Maxfiylik:** ma'lumotlaringiz hech qayerga yuborilmaydi. Internet faqat siz yoqqan narsalar uchun
-(ob-havo, shahar qidiruvi, server tekshiruvi, yangilanish). **Oflayn rejim** hammasini o'chiradi.
-Namoz vaqtlari Mac'ning o'zida hisoblanadi.
-
-**Yangilanish:** avtomatik, avval xabar bersin yoki qo'lda — har biri imzo va nazorat summasi bilan tekshiriladi.
-**O'chirish:** ⚙︎ → "NotchHub'ni o'chirish…" — o'zgargan hamma narsa joyiga qaytadi.
-
 ## Русский
 
 **NotchHub** превращает «чёлку» MacBook в небольшой центр управления: лимиты Claude / Codex / Gemini,
 музыка, быстрые кнопки (не спать, таймер, фокус, буфер обмена, полка файлов, заметка, терминал…), время намаза.
 Без аккаунтов, аналитики и слежки — полностью работает офлайн.
 
-**Установка:** [скачайте последний `.dmg`](https://github.com/oneline101/notchhub/releases/latest) →
-перетащите NotchHub в **Программы** → откройте. Если macOS пишет «не удалось проверить разработчика»:
-**Системные настройки → Конфиденциальность и безопасность → Всё равно открыть** (один раз).
+**Установка (проще всего, без предупреждений):** откройте **Терминал** и вставьте:
+
+```bash
+curl -fsSL https://github.com/oneline101/notchhub/releases/latest/download/install.sh | bash
+```
+
+Скачивает последнюю версию, **проверяет контрольную сумму и подпись разработчика**, устанавливает в «Программы» и запускает.
+Для обновления запустите ту же строку ещё раз.
+
+**Или через `.dmg`:** [скачайте](https://github.com/oneline101/notchhub/releases/latest) → перетащите NotchHub в **Программы** → откройте.
+Если macOS пишет *«Apple не удалось проверить, что NotchHub не содержит вредоносного ПО»* — так бывает с любым
+бесплатным приложением без платной нотаризации Apple, это не обнаружение вируса. Нажмите **Готово** (не *В Корзину*) →
+**Системные настройки → Конфиденциальность и безопасность → Всё равно открыть** → пароль (один раз).
 
 **Конфиденциальность:** данные никуда не отправляются. Сеть используется только для того, что вы включили
 (погода, поиск города, проверка серверов, обновления). **Офлайн-режим** выключает всё сразу.
